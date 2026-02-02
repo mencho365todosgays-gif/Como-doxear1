@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Calcular Envío</title>
+</head>
+<body>
+  <h2>Calcular costo de envío</h2>
+  <p>
+    <input type="checkbox" id="consent">
+    Acepto compartir mi ubicación para calcular el envío
+  </p>
+
+  <button onclick="getLocation()">Calcular</button>
+
+  <script>
+    function getLocation() {
+      if (!document.getElementById("consent").checked) {
+        alert("Debes aceptar el consentimiento");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        const data = {
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude
+        };
+
+        fetch("https://TU-BACKEND.com/location", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        alert("Ubicación enviada");
+      });
+    }
+  </script>
+</body>
+</html>
